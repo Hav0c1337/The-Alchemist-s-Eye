@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17171d" />
+    <meta
+      name="description"
+      content="A quiet space for three-card tarot readings with your own deck."
+    />
+    <title>Arcana — a moment for reflection</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Arcana home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>arcana</span>
+      </a>
+      <a class="header-link" href="#deck">Your deck <span id="header-card-count">0 cards</span></a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A quiet moment, just for you</p>
+        <h1>Find a little clarity<br />in the <em>cards.</em></h1>
+        <p class="intro-copy">
+          Bring a question, set an intention, and let three cards offer a fresh
+          perspective. Your reading is a reflection—not a prediction.
+        </p>
+      </section>
+
+      <section class="reading-layout" aria-label="Create a tarot reading">
+        <form class="question-panel" id="reading-form">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div>
+              <p class="panel-kicker">Before you begin</p>
+              <h2>Set your focus</h2>
+            </div>
+          </div>
+
+          <label for="birthday">Your birthday <span class="optional">optional</span></label>
+          <input id="birthday" name="birthday" type="date" />
+          <p class="field-hint">Only used to add a personal touch to this reading.</p>
+
+          <label for="question">What’s on your mind?</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="3"
+            maxlength="240"
+            placeholder="What would you like a little perspective on?"
+            required
+          ></textarea>
+
+          <label for="intention">An intention to carry with you <span class="optional">optional</span></label>
+          <input
+            id="intention"
+            name="intention"
+            type="text"
+            maxlength="120"
+            placeholder="e.g. I’m open to a new beginning"
+          />
+
+          <button class="primary-button" id="draw-button" type="submit" disabled>
+            Draw your three cards <span aria-hidden="true">↗</span>
+          </button>
+          <p class="deck-reminder" id="deck-reminder">Add at least 3 cards to your deck to begin.</p>
+        </form>
+
+        <section class="spread-panel" aria-labelledby="spread-title">
+          <div class="spread-header">
+            <div>
+              <p class="panel-kicker">Your reading</p>
+              <h2 id="spread-title">The three-card spread</h2>
+            </div>
+            <span class="spread-date" id="reading-date"></span>
+          </div>
+          <div class="spread-grid" id="spread-grid" aria-live="polite">
+            <div class="spread-slot">
+              <div class="card-placeholder"><span>✳</span></div>
+              <p class="position-label">01 · The past</p>
+              <p class="position-caption">What brought you here</p>
+            </div>
+            <div class="spread-slot">
+              <div class="card-placeholder"><span>✳</span></div>
+              <p class="position-label">02 · The present</p>
+              <p class="position-caption">What asks for attention</p>
+            </div>
+            <div class="spread-slot">
+              <div class="card-placeholder"><span>✳</span></div>
+              <p class="position-label">03 · The possibility</p>
+              <p class="position-caption">A path to consider</p>
+            </div>
+          </div>
+          <div class="interpretation" id="interpretation" hidden>
+            <p class="panel-kicker">A thread to follow</p>
+            <p id="interpretation-copy"></p>
+            <p class="reflection-note">
+              Take what resonates and leave the rest. The cards are a prompt for
+              reflection, not a substitute for professional advice.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <section class="deck-section" id="deck">
+        <div class="deck-heading">
+          <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div>
+              <p class="panel-kicker">Make it yours</p>
+              <h2>Your personal deck</h2>
+            </div>
+          </div>
+          <p class="deck-description">
+            Add cards with their image and meaning. They stay in this browser, just for you.
+          </p>
+        </div>
+
+        <details class="add-card" id="add-card-details">
+          <summary><span class="add-icon" aria-hidden="true">＋</span> Add a card to your deck</summary>
+          <form id="card-form" class="card-form">
+            <div class="card-form-fields">
+              <div class="form-field">
+                <label for="card-name">Card name</label>
+                <input id="card-name" name="name" type="text" maxlength="60" placeholder="e.g. The Star" required />
+              </div>
+              <div class="form-field">
+                <label for="card-image">Card image</label>
+                <input id="card-image" name="image" type="file" accept="image/*" required />
+                <span class="field-hint">Image files up to 8 MB</span>
+              </div>
+              <div class="form-field full-width">
+                <label for="card-summary">Card meaning or summary</label>
+                <textarea
+                  id="card-summary"
+                  name="summary"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="What does this card represent to you?"
+                  required
+                ></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <p class="form-feedback" id="card-feedback" role="status"></p>
+              <button class="secondary-button" type="submit">Save card <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </details>
+
+        <div class="deck-grid" id="deck-grid" aria-live="polite">
+          <p class="empty-deck" id="empty-deck">
+            Your deck is waiting. Add three or more cards to draw your first spread.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Made for moments of reflection.</span>
+      <span>Your birthday and deck are stored only in this browser.</span>
+    </footer>
+  </body>
+</html>
