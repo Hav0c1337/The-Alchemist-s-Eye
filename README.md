@@ -1,14 +1,59 @@
 # Arcana
 
-Arcana is a small, browser-based tarot reflection app. Add your own card images
-and meanings, then draw a random three-card spread (past, present, possibility)
-and get a short interpretation grounded in the saved summaries and your
-question or intention.
+Arcana is a static three-card tarot reflection app. It draws unique cards from
+one shared catalog and creates a short interpretation from their summaries,
+the visitor's question, and any supplied intention or birthday sign.
+
+## Add cards to the shared deck
+
+The shared catalog is `deck.json`; card images live in `cards/`. Add image
+files to `cards/`, then add a matching record to the `cards` array in
+`deck.json`:
+
+```json
+{
+  "cards": [
+    {
+      "id": "the-star",
+      "name": "The Star",
+      "image": "cards/the-star.webp",
+      "summary": "Renewed hope, openness, and a chance to find your direction."
+    }
+  ]
+}
+```
+
+Use a unique lowercase id containing letters, numbers, and hyphens. Images
+must be in `cards/` and use `.avif`, `.gif`, `.jpg`, `.jpeg`, `.png`, or
+`.webp`. Add at least three cards for readings to become available. Commit the
+image files and `deck.json` together so every visitor receives the same
+updated deck. The public website serves these images and summaries, so only
+include content you have permission to publish.
+
+There is no shared upload form: the catalog is read-only in the app and is
+updated through repository changes. A shared upload dashboard would need a
+backend and authenticated storage.
+
+## Publish with GitHub Pages
+
+The repository includes a GitHub Actions workflow that publishes the static
+site when changes are pushed to `main`.
+
+1. In the repository, open **Settings → Pages** and set the source to **GitHub
+   Actions**.
+2. Push the `deck.json` and image changes to `main` (or run the workflow
+   manually from **Actions**).
+3. Open the successful **Deploy static app to GitHub Pages** run to find the
+   site URL.
+
+The repository is private. GitHub Pages availability and visibility for a
+private repository depend on the account plan and Pages settings. The
+repository itself does not need to be made public, but the deployed site and
+its card assets may be visible to anyone with the site URL.
 
 ## Run locally
 
-No build step or external service is required. Serve this directory over HTTP
-(ES modules and IndexedDB are not available from `file://` URLs):
+No build step or external service is required:
 
 ```sh
 python3 -m http.server 8000
@@ -16,20 +61,9 @@ python3 -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000).
 
-## Use
+## Privacy and interpretation
 
-1. Add at least three cards. A card name, image (maximum 8 MB), and meaning are
-   required.
-2. Enter a question, and optionally a birthday and intention.
-3. Draw a spread. The cards are selected at random without repeats.
-
-The interpretation is generated in the browser from the three saved summaries,
-the question, and any supplied intention or birthday sign. It does not call an
-AI service or make predictions.
-
-## Privacy and storage
-
-Card details and images are saved in this browser's IndexedDB database. Reading
-inputs are used in the current page only and aren't saved or transmitted.
-Clearing browser site data removes the local deck. The app has no account,
-server, or analytics.
+Card images and summaries are part of the shared static site. Reading inputs
+stay in the visitor's browser and are not saved or sent to a server. The
+interpretation is composed locally; it does not call an AI service or make
+predictions.

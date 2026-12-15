@@ -303,9 +303,7 @@ input[type="date"] {
   opacity: 0.43;
 }
 
-.primary-button:focus-visible,
-.secondary-button:focus-visible,
-.add-card summary:focus-visible {
+.primary-button:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -477,90 +475,6 @@ input[type="date"] {
   line-height: 1.6;
 }
 
-.add-card {
-  margin-bottom: 19px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: rgb(32 31 39 / 60%);
-}
-
-.add-card summary {
-  display: flex;
-  min-height: 48px;
-  align-items: center;
-  gap: 10px;
-  padding: 0 15px;
-  color: #e3ded6;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
-  list-style: none;
-}
-
-.add-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.add-card summary::after {
-  margin-left: auto;
-  color: var(--subtle);
-  content: "＋";
-}
-
-.add-card[open] summary::after {
-  content: "−";
-}
-
-.add-icon {
-  color: var(--accent);
-  font-size: 17px;
-  font-weight: 400;
-}
-
-.card-form {
-  padding: 0 15px 16px;
-  border-top: 1px solid var(--line);
-}
-
-.card-form-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 14px;
-}
-
-.form-field {
-  min-width: 0;
-}
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-.form-field input[type="file"] {
-  min-height: 42px;
-  padding: 8px;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.form-field input[type="file"]::file-selector-button {
-  margin-right: 9px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  color: var(--ink);
-  background: var(--panel-raised);
-  font: inherit;
-}
-
-.form-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-top: 15px;
-}
-
 .form-feedback {
   margin: 0;
   color: var(--muted);
@@ -569,15 +483,6 @@ input[type="date"] {
 
 .form-feedback.error {
   color: #e49b90;
-}
-
-.secondary-button {
-  min-width: 112px;
-  min-height: 37px;
-  padding: 0 12px;
-  color: #1d1b20;
-  background: var(--accent);
-  font-size: 11px;
 }
 
 .deck-grid {
@@ -634,24 +539,6 @@ input[type="date"] {
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-.delete-card {
-  margin-top: 10px;
-  padding: 0;
-  border: 0;
-  color: var(--subtle);
-  background: none;
-  cursor: pointer;
-  font-size: 10px;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-}
-
-.delete-card:hover {
-  color: #e49b90;
-  text-decoration-color: currentColor;
 }
 
 .empty-deck {
@@ -729,14 +616,6 @@ input[type="date"] {
 
   .deck-description {
     margin: 13px 0 0 27px;
-  }
-
-  .card-form-fields {
-    grid-template-columns: 1fr;
-  }
-
-  .full-width {
-    grid-column: auto;
   }
 
   .site-footer {
