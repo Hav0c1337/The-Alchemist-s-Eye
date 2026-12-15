@@ -36,15 +36,15 @@ backend and authenticated storage.
 
 ## Publish with GitHub Pages
 
-The repository includes a GitHub Actions workflow that publishes the static
-site when changes are pushed to `main`.
+The repository includes a GitHub Actions workflow that enables GitHub Pages
+and publishes the static site when changes are pushed to `main`.
 
-1. In the repository, open **Settings → Pages** and set the source to **GitHub
-   Actions**.
-2. Push the `deck.json` and image changes to `main` (or run the workflow
+1. Push the `deck.json` and image changes to `main` (or run the workflow
    manually from **Actions**).
-3. Open the successful **Deploy static app to GitHub Pages** run to find the
+2. Open the successful **Deploy static app to GitHub Pages** run to find the
    site URL.
+3. If the workflow cannot enable Pages, open **Settings → Pages** and set the
+   source to **GitHub Actions**, then rerun the workflow.
 
 The repository is private. GitHub Pages availability and visibility for a
 private repository depend on the account plan and Pages settings. The
