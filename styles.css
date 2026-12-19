@@ -92,65 +92,14 @@ a {
   font-size: 24px;
 }
 
-.header-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: #c9effa;
-  font-size: 13px;
-}
-
-.header-link span {
-  padding: 5px 9px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
 main {
   width: min(1120px, calc(100% - 64px));
   margin: 0 auto;
 }
 
 .intro {
-  position: relative;
-  min-height: 355px;
-  padding: 66px 0 42px;
-}
-
-.intro-content {
-  position: relative;
-  z-index: 1;
   max-width: 670px;
-}
-
-.intro-card {
-  position: absolute;
-  top: 15px;
-  right: 40px;
-  width: clamp(190px, 24vw, 260px);
-  margin: 0;
-  transform: rotate(3deg);
-  filter: drop-shadow(0 12px 26px rgb(20 188 232 / 18%));
-}
-
-.intro-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid rgb(83 217 255 / 40%);
-  border-radius: 9px;
-}
-
-.intro-card figcaption {
-  margin-top: 10px;
-  color: var(--accent);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  text-align: center;
-  text-transform: uppercase;
+  padding: 66px 0 42px;
 }
 
 .eyebrow,
@@ -393,12 +342,22 @@ input[type="date"] {
   gap: 14px;
 }
 
+.spread-prompt {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 48px 20px;
+  border: 1px dashed #31515f;
+  border-radius: 6px;
+  color: var(--subtle);
+  font-size: 12px;
+  text-align: center;
+}
+
 .spread-slot {
   min-width: 0;
   text-align: center;
 }
 
-.card-placeholder,
 .reading-card-image {
   width: 100%;
   aspect-ratio: 0.747;
@@ -411,32 +370,9 @@ input[type="date"] {
   box-shadow: 0 0 20px rgb(25 177 215 / 7%);
 }
 
-.card-placeholder {
-  display: grid;
-  place-items: center;
-}
-
-.card-placeholder span {
-  display: grid;
-  width: 53px;
-  height: 53px;
-  place-items: center;
-  border: 1px solid rgb(83 217 255 / 58%);
-  border-radius: 50%;
-  color: var(--accent);
-  font-size: 25px;
-}
-
 .reading-card-image {
   display: block;
   object-fit: contain;
-}
-
-.reading-card-image.is-empty {
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-  font-size: 25px;
 }
 
 .reading-card-name {
@@ -446,14 +382,6 @@ input[type="date"] {
   font-size: 17px;
   line-height: 1.3;
   color: #c7f1ff;
-}
-
-.reading-card-summary {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.6;
-  text-align: left;
 }
 
 .position-label {
@@ -480,15 +408,22 @@ input[type="date"] {
   background: rgb(34 184 224 / 5%);
 }
 
-.interpretation-copy {
-  margin: 10px 0 0;
-  color: #ded9d1;
-  font-size: 12px;
-  line-height: 1.8;
+.interpretation-part + .interpretation-part {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgb(83 217 255 / 14%);
 }
 
-#interpretation-copy {
-  margin: 10px 0 0;
+.interpretation-part h3 {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: var(--font-gothic);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.interpretation-part p {
+  margin: 0;
   color: #ded9d1;
   font-size: 12px;
   line-height: 1.8;
@@ -501,33 +436,6 @@ input[type="date"] {
   line-height: 1.55;
 }
 
-.deck-section {
-  margin-top: 57px;
-  padding-top: 28px;
-  border-top: 1px solid rgb(83 217 255 / 14%);
-  scroll-margin-top: 20px;
-}
-
-.deck-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 19px;
-}
-
-.deck-heading .panel-heading {
-  align-items: flex-start;
-}
-
-.deck-description {
-  max-width: 340px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
 .form-feedback {
   margin: 0;
   color: var(--muted);
@@ -536,75 +444,6 @@ input[type="date"] {
 
 .form-feedback.error {
   color: #e49b90;
-}
-
-.deck-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-  gap: 14px;
-}
-
-.deck-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: linear-gradient(145deg, #111a23, #090e14);
-  box-shadow: 0 5px 18px rgb(0 0 0 / 18%);
-}
-
-.deck-card-image {
-  display: grid;
-  width: 100%;
-  aspect-ratio: 0.747;
-  place-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgb(34 184 224 / 12%), transparent 65%),
-    #070c11;
-  color: var(--accent);
-  font-size: 24px;
-}
-
-.deck-card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.deck-card-content {
-  padding: 11px 11px 12px;
-}
-
-.deck-card h3 {
-  margin: 0 0 5px;
-  font-family: var(--font-gothic);
-  font-size: 15px;
-  font-weight: 500;
-  color: #bfefff;
-}
-
-.deck-card p {
-  display: -webkit-box;
-  min-height: 30px;
-  margin: 0;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.empty-deck {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 25px 20px;
-  border: 1px dashed #31515f;
-  border-radius: 6px;
-  color: var(--subtle);
-  font-size: 11px;
-  text-align: center;
 }
 
 .site-footer {
@@ -617,16 +456,6 @@ input[type="date"] {
   border-top: 1px solid rgb(83 217 255 / 13%);
   color: var(--subtle);
   font-size: 10px;
-}
-
-@media (max-width: 900px) {
-  .intro {
-    min-height: 0;
-  }
-
-  .intro-card {
-    display: none;
-  }
 }
 
 @media (max-width: 760px) {

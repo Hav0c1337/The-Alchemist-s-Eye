@@ -1,23 +1,18 @@
 const positions = [
   { title: "The past", caption: "What brought you here" },
   { title: "The present", caption: "What asks for attention" },
-  { title: "The possibility", caption: "A path to consider" },
+  { title: "The future", caption: "A direction to consider" },
 ];
 
 const readingForm = document.querySelector("#reading-form");
-const deckGrid = document.querySelector("#deck-grid");
 const spreadGrid = document.querySelector("#spread-grid");
 const interpretation = document.querySelector("#interpretation");
-const interpretationCopy = document.querySelector("#interpretation-copy");
+const interpretationPast = document.querySelector("#interpretation-past");
+const interpretationPresent = document.querySelector("#interpretation-present");
+const interpretationFuture = document.querySelector("#interpretation-future");
 const drawButton = document.querySelector("#draw-button");
 const deckReminder = document.querySelector("#deck-reminder");
-const cardCount = document.querySelector("#header-card-count");
-const emptyDeck = document.querySelector("#empty-deck");
 const readingDate = document.querySelector("#reading-date");
-const sharedDeckLink = document.querySelector("#shared-deck-link");
-const deckSection = document.querySelector("#deck");
-const introCard = document.querySelector("#intro-card");
-const introCardImage = introCard.querySelector("img");
 
 let cards = [];
 
@@ -51,9 +46,11 @@ function parseCatalog(catalog) {
       || !card.name.trim()
       || typeof card.summary !== "string"
       || !card.summary.trim()
+      || typeof card.guidance !== "string"
+      || !card.guidance.trim()
       || typeof card.image !== "string"
     ) {
-      throw new Error(`Card ${index + 1} needs an id, name, summary, and image path.`);
+      throw new Error(`Card ${index + 1} needs an id, name, summary, guidance, and image path.`);
     }
 
     if (ids.has(card.id)) {
@@ -65,6 +62,7 @@ function parseCatalog(catalog) {
       id: card.id,
       name: card.name.trim(),
       summary: card.summary.trim(),
+      guidance: card.guidance.trim(),
       image: imageUrl(card.image),
     };
   }).sort((left, right) => left.name.localeCompare(right.name));
@@ -72,49 +70,13 @@ function parseCatalog(catalog) {
 
 function updateDeckStatus() {
   const count = cards.length;
-  cardCount.textContent = `${count} ${count === 1 ? "card" : "cards"}`;
   drawButton.disabled = count < 3;
   deckReminder.textContent =
     count === 0
-      ? "Add at least 3 cards to begin."
+      ? "No cards are available for a reading yet."
       : count < 3
-        ? `You need ${3 - count} more ${3 - count === 1 ? "card" : "cards"} to begin.`
+        ? "At least 3 cards are needed to draw."
         : "Ready when you are.";
-  emptyDeck.hidden = count > 0;
-}
-
-function renderDeck() {
-  deckGrid.replaceChildren();
-
-  if (cards.length === 0) {
-    deckGrid.append(emptyDeck);
-    updateDeckStatus();
-    return;
-  }
-
-  cards.forEach((card) => {
-    const article = document.createElement("article");
-    article.className = "deck-card";
-
-    const imageContainer = document.createElement("div");
-    imageContainer.className = "deck-card-image";
-    const image = document.createElement("img");
-    image.src = card.image;
-    image.alt = card.name;
-    imageContainer.append(image);
-
-    const content = document.createElement("div");
-    content.className = "deck-card-content";
-    const title = document.createElement("h3");
-    title.textContent = card.name;
-    const summary = document.createElement("p");
-    summary.textContent = card.summary;
-    content.append(title, summary);
-    article.append(imageContainer, content);
-    deckGrid.append(article);
-  });
-
-  updateDeckStatus();
 }
 
 async function loadCards() {
@@ -128,9 +90,9 @@ async function loadCards() {
     cards = parseCatalog(catalog);
     updateDeckStatus();
   } catch (error) {
-    showError(`The shared deck could not be loaded: ${error.message}`);
+    showError(`The cards could not be loaded: ${error.message}`);
     drawButton.disabled = true;
-    deckReminder.textContent = "The shared deck is unavailable.";
+    deckReminder.textContent = "The cards are unavailable right now.";
   }
 }
 
@@ -195,32 +157,19 @@ function renderSpread(selection) {
     const name = document.createElement("h3");
     name.className = "reading-card-name";
     name.textContent = card.name;
-    const summary = document.createElement("p");
-    summary.className = "reading-card-summary";
-    summary.textContent = card.summary;
-    slot.append(image, label, caption, name, summary);
+    slot.append(image, label, caption, name);
     spreadGrid.append(slot);
   });
 }
 
-function buildInterpretation(selection, question, intention, birthday) {
-  const [past, present, possibility] = selection;
-  const parts = [
-    `As you sit with “${question},” ${past.name} points back to what may have shaped this moment: ${past.summary}`,
-    `${present.name} brings your attention to the present, inviting you to consider ${present.summary}`,
-    `Looking ahead, ${possibility.name} offers a possibility to explore: ${possibility.summary}`,
-  ];
-
-  if (intention) {
-    parts.push(`Keep your intention—“${intention}”—close as you reflect on how these ideas connect.`);
-  }
-
+function buildInterpretation(selection, intention, birthday) {
+  const [past, present, future] = selection;
   const sign = getZodiacSign(birthday);
-  if (sign) {
-    parts.push(`Your ${sign} birthday can be another personal lens for considering what resonates.`);
-  }
-
-  return parts.join(" ");
+  return {
+    past: `Something from earlier in your journey may still be influencing how you see this question. ${past.guidance} Consider what you have learned and what you are ready to carry forward.`,
+    present: `The present position asks you to focus on what is within your control now. ${present.guidance}${sign ? ` Your ${sign} perspective may help you notice which response feels most natural.` : ""}`,
+    future: `The future position offers a direction to explore, not a fixed prediction. ${future.guidance}${intention ? ` Your intention to ${intention} can shape a small next step.` : " Choose one practical step that moves you toward the outcome you want."}`,
+  };
 }
 
 readingForm.addEventListener("submit", (event) => {
@@ -235,12 +184,10 @@ readingForm.addEventListener("submit", (event) => {
 
   const selection = shuffle(cards).slice(0, 3);
   renderSpread(selection);
-  renderDeck();
-  introCardImage.src = introCardImage.dataset.src;
-  sharedDeckLink.hidden = false;
-  deckSection.hidden = false;
-  introCard.hidden = false;
-  interpretationCopy.textContent = buildInterpretation(selection, question, intention, birthday);
+  const reading = buildInterpretation(selection, intention, birthday);
+  interpretationPast.textContent = reading.past;
+  interpretationPresent.textContent = reading.present;
+  interpretationFuture.textContent = reading.future;
   interpretation.hidden = false;
   readingDate.textContent = new Intl.DateTimeFormat(undefined, {
     month: "short",

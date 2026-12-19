@@ -1,7 +1,7 @@
 # Arcana
 
 Arcana is a static three-card tarot reflection app. It draws unique cards from
-one shared catalog and creates a short interpretation from their summaries,
+one catalog and creates a past, present, and future reading from their guidance,
 the visitor's question, and any supplied intention or birthday sign.
 
 ## Add cards to the shared deck
@@ -17,18 +17,21 @@ files to `cards/`, then add a matching record to the `cards` array in
       "id": "the-star",
       "name": "The Star",
       "image": "cards/the-star.webp",
-      "summary": "Renewed hope, openness, and a chance to find your direction."
+      "summary": "Renewed hope, openness, and a chance to find your direction.",
+      "guidance": "Let a new sense of hope shape one practical step toward the future you want."
     }
   ]
 }
 ```
 
-Use a unique lowercase id containing letters, numbers, and hyphens. Images
-must be in `cards/` and use `.avif`, `.gif`, `.jpg`, `.jpeg`, `.png`, or
-`.webp`. Add at least three cards for readings to become available. Commit the
-image files and `deck.json` together so every visitor receives the same
-updated deck. The public website serves these images and summaries, so only
-include content you have permission to publish.
+Use a unique lowercase id containing letters, numbers, and hyphens. Each card
+needs a short summary and original guidance used to interpret it for the past,
+present, and future positions. Images must be in `cards/` and use `.avif`,
+`.gif`, `.jpg`, `.jpeg`, `.png`, or `.webp`. Add at least three cards for
+readings to become available. Commit the image files and `deck.json` together
+so every visitor receives the same updated deck. The public website serves
+these images and meanings, so only include content you have permission to
+publish.
 
 There is no shared upload form: the catalog is read-only in the app and is
 updated through repository changes. A shared upload dashboard would need a
