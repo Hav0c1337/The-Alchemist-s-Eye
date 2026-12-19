@@ -14,6 +14,10 @@ const deckReminder = document.querySelector("#deck-reminder");
 const cardCount = document.querySelector("#header-card-count");
 const emptyDeck = document.querySelector("#empty-deck");
 const readingDate = document.querySelector("#reading-date");
+const sharedDeckLink = document.querySelector("#shared-deck-link");
+const deckSection = document.querySelector("#deck");
+const introCard = document.querySelector("#intro-card");
+const introCardImage = introCard.querySelector("img");
 
 let cards = [];
 
@@ -72,10 +76,10 @@ function updateDeckStatus() {
   drawButton.disabled = count < 3;
   deckReminder.textContent =
     count === 0
-      ? "The shared deck is empty; readings need at least 3 cards."
+      ? "Add at least 3 cards to begin."
       : count < 3
-        ? `The shared deck needs ${3 - count} more ${3 - count === 1 ? "card" : "cards"} to enable readings.`
-        : `${count} shared cards ready. Your draw will be random.`;
+        ? `You need ${3 - count} more ${3 - count === 1 ? "card" : "cards"} to begin.`
+        : "Ready when you are.";
   emptyDeck.hidden = count > 0;
 }
 
@@ -122,7 +126,7 @@ async function loadCards() {
 
     const catalog = await response.json();
     cards = parseCatalog(catalog);
-    renderDeck();
+    updateDeckStatus();
   } catch (error) {
     showError(`The shared deck could not be loaded: ${error.message}`);
     drawButton.disabled = true;
@@ -231,6 +235,11 @@ readingForm.addEventListener("submit", (event) => {
 
   const selection = shuffle(cards).slice(0, 3);
   renderSpread(selection);
+  renderDeck();
+  introCardImage.src = introCardImage.dataset.src;
+  sharedDeckLink.hidden = false;
+  deckSection.hidden = false;
+  introCard.hidden = false;
   interpretationCopy.textContent = buildInterpretation(selection, question, intention, birthday);
   interpretation.hidden = false;
   readingDate.textContent = new Intl.DateTimeFormat(undefined, {

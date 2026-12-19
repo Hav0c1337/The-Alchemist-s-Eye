@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("fonts/UnifrakturMaguntia-Book.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --ink: #e4f8ff;
@@ -9,6 +17,7 @@
   --line: #263d49;
   --accent: #53d9ff;
   --accent-deep: #18bce8;
+  --font-gothic: "UnifrakturMaguntia", "Old English Text MT", fantasy;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -16,6 +25,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -62,7 +75,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-gothic);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.5px;
@@ -173,7 +186,7 @@ p {
 h1,
 .panel-heading h2,
 .spread-header h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-gothic);
   font-weight: 500;
 }
 
@@ -429,7 +442,7 @@ input[type="date"] {
 .reading-card-name {
   margin: 12px 0 0;
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-gothic);
   font-size: 17px;
   line-height: 1.3;
   color: #c7f1ff;
@@ -565,7 +578,7 @@ input[type="date"] {
 
 .deck-card h3 {
   margin: 0 0 5px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-gothic);
   font-size: 15px;
   font-weight: 500;
   color: #bfefff;

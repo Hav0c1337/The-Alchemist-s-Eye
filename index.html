@@ -22,7 +22,9 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>arcana</span>
       </a>
-      <a class="header-link" href="#deck">Shared deck <span id="header-card-count">0 cards</span></a>
+      <a class="header-link" id="shared-deck-link" href="#deck" hidden>
+        Shared deck <span id="header-card-count">0 cards</span>
+      </a>
     </header>
 
     <main>
@@ -31,13 +33,13 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> A quiet moment, just for you</p>
           <h1>Find a little clarity<br />in the <em>cards.</em></h1>
           <p class="intro-copy">
-            Bring a question, set an intention, and let three cards from the shared
-            deck offer a fresh perspective. Your reading is a reflection—not a prediction.
+            Bring a question, set an intention, and let three cards offer a fresh
+            perspective. Your reading is a reflection—not a prediction.
           </p>
         </div>
-        <figure class="intro-card">
+        <figure class="intro-card" id="intro-card" hidden>
           <img
-            src="cards/Queen%20of%20Cups.png"
+            data-src="cards/Queen%20of%20Cups.png"
             alt="Queen of Cups card surrounded by glowing alchemical diagrams, runes, and steampunk gears."
           />
           <figcaption>Alchemy · runes · steampunk</figcaption>
@@ -119,7 +121,7 @@
         </section>
       </section>
 
-      <section class="deck-section" id="deck">
+      <section class="deck-section" id="deck" hidden>
         <div class="deck-heading">
           <div class="panel-heading">
             <span class="step-number">02</span>
@@ -144,7 +146,7 @@
 
     <footer class="site-footer">
       <span>Made for moments of reflection.</span>
-      <span>Your inputs stay in this browser; the shared deck is read-only.</span>
+      <span>Your inputs stay in this browser; readings are not saved.</span>
     </footer>
   </body>
 </html>
