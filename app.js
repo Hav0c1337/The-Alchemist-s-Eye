@@ -26,7 +26,7 @@ function showError(message) {
 }
 
 function imageUrl(path) {
-  if (!/^cards\/[A-Za-z0-9._-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(path)) {
+  if (!/^cards\/[A-Za-z0-9._ -]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(path)) {
     throw new Error(`Invalid image path "${path}". Use an image file under cards/.`);
   }
   return new URL(path, import.meta.url).href;
