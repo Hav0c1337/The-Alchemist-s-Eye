@@ -132,19 +132,34 @@ async function loadCards() {
 
 function getZodiacSign(dateString) {
   if (!dateString) return "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return "";
+
+  const date = new Date(`${dateString}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== dateString) return "";
+
   const [, monthText, dayText] = dateString.split("-");
-  const month = Number(monthText);
-  const day = Number(dayText);
-  const signs = [
-    ["Capricorn", 1, 19], ["Aquarius", 2, 18], ["Pisces", 3, 20],
-    ["Aries", 4, 19], ["Taurus", 5, 20], ["Gemini", 6, 20],
-    ["Cancer", 7, 22], ["Leo", 8, 22], ["Virgo", 9, 22],
-    ["Libra", 10, 22], ["Scorpio", 11, 21], ["Sagittarius", 12, 21],
-    ["Capricorn", 12, 31],
+  const monthDay = Number(monthText) * 100 + Number(dayText);
+  const boundaries = [
+    [120, "Aquarius"],
+    [219, "Pisces"],
+    [321, "Aries"],
+    [420, "Taurus"],
+    [521, "Gemini"],
+    [621, "Cancer"],
+    [723, "Leo"],
+    [823, "Virgo"],
+    [923, "Libra"],
+    [1023, "Scorpio"],
+    [1122, "Sagittarius"],
+    [1222, "Capricorn"],
   ];
-  return signs.find(([, endMonth, endDay]) => month === endMonth && day <= endDay)?.[0]
-    ?? signs.find(([, endMonth]) => month === endMonth + 1)?.[0]
-    ?? "Capricorn";
+
+  let sign = "Capricorn";
+  for (const [start, name] of boundaries) {
+    if (monthDay < start) break;
+    sign = name;
+  }
+  return sign;
 }
 
 function shuffle(items) {
