@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b10" />
+    <title>Dive Deeper — The Alchemist's Eye Tarot</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>The Alchemist's Eye Tarot</span>
+      </a>
+      <a class="secondary-button" href="./index.html">New reading</a>
+    </header>
+    <main style="max-width: 780px; margin: 2rem auto; padding: 0 1.25rem;">
+      <section class="etched-panel" style="padding: 1.75rem;">
+        <p class="panel-kicker">Reflection notes</p>
+        <h1 style="margin-top: 0.25rem;">Dive Deeper</h1>
+        <div id="details-content" style="margin-top: 1rem;"></div>
+      </section>
+    </main>
+    <script type="module">
+      const raw = sessionStorage.getItem("alchemists_eye_last_reading");
+      const target = document.getElementById("details-content");
+      if (!raw) {
+        target.innerHTML = '<p>No active reading found. <a href="./index.html">Draw three cards first.</a></p>';
+      } else {
+        const data = JSON.parse(raw);
+        target.innerHTML = `
+          <p><strong>Date:</strong> ${data.readingDate}</p>
+          <p><strong>Question:</strong> ${data.question}</p>
+          ${data.intention ? `<p><strong>Intention:</strong> ${data.intention}</p>` : ""}
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:1rem 0;" />
+          ${data.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+        `;
+      }
+    </script>
+  </body>
+</html>
