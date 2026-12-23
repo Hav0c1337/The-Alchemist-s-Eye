@@ -1,14 +1,13 @@
-THE ALCHEMIST'S EYE - GITHUB PAGES
+THE ALCHEMIST'S EYE | GITHUB PAGES
 
-1. Copy the CONTENTS of tarot-site/ to the ROOT of your GitHub Pages repository (not the tarot-site folder itself).
-2. Place your existing CSV at data/cards.csv. Keep all 78 rows.
-3. Put your existing card images in images/cards/ (or edit the image paths in app.js and details.js to match your repository).
-4. CSV columns supported (case/spacing insensitive): Name or Card Name; Image or Filename; Upright Meaning; Reversed Meaning; Keywords; Reversed Keywords; Description; Symbolism.
-5. The Image column should be a filename such as The Fool.png. If omitted, the site tries <card name>.png. Filenames and case must match GitHub exactly.
-6. Enable GitHub Pages in repository Settings > Pages, deploy from your main branch root.
-7. The website fetches data/cards.csv automatically. Visitors do NOT upload anything. Temporary test upload controls can be removed after your deck is verified.
-8. The Donate button opens https://buymeacoffee.com/thebluealchemist.
-9. The Dive Deeper page preserves the current three-card draw in sessionStorage for the current browser tab.
-10. Cinzel is loaded from Google Fonts; an internet connection is required.
-
-IMPORTANT: Your actual CSV and 78 card images are NOT included in this package because they have not been provided in this conversation. If your repository uses different paths or CSV column names, adjust them before publishing.
+Copy the CONTENTS of tarot-site/ to the repository ROOT.
+Your provided 78-row CSV is already included at data/cards.csv.
+The site expects card images in a repository ROOT folder named cards/.
+The shuffle and flip animation use cards/Card Back.png (case-sensitive).
+Card face images default to cards/<CSV Card name without leading Roman numeral or number>.png. Examples: 0. The Fool -> cards/The Fool.png; I. The Magician -> cards/The Magician.png.
+If your filenames differ, change the path construction in app.js and details.js, or add a matching Image column to the CSV.
+Enable GitHub Pages under Settings > Pages, main branch, /(root).
+Main page: index.html; details page: dive-deeper.html.
+Donation: https://buymeacoffee.com/thebluealchemist
+Cinzel uses Google Fonts.
+The CSV is embedded in this package, but card images and Card Back.png must already exist in your GitHub repository.
