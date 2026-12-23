@@ -11,3 +11,6 @@ Main page: index.html; details page: dive-deeper.html.
 Donation: https://buymeacoffee.com/thebluealchemist
 Cinzel uses Google Fonts.
 The CSV is embedded in this package, but card images and Card Back.png must already exist in your GitHub repository.
+
+Visitors do not upload any files. The site loads only the repository's data/cards.csv and cards/ artwork.
+Birthdate and question/intention are optional; the Alchemist's Insights text uses them when entered. Birthdate contributes a numerology-inspired life-path theme. Inputs are not sent to a server.
