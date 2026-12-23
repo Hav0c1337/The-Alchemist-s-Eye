@@ -6,6 +6,12 @@
     <meta name="theme-color" content="#070b10" />
     <title>Dive Deeper — The Alchemist's Eye Tarot</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -14,29 +20,102 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>The Alchemist's Eye Tarot</span>
       </a>
-      <a class="secondary-button" href="./index.html">New reading</a>
+      <a class="secondary-button" href="./index.html">← Back to reading</a>
     </header>
-    <main style="max-width: 780px; margin: 2rem auto; padding: 0 1.25rem;">
-      <section class="etched-panel" style="padding: 1.75rem;">
-        <p class="panel-kicker">Reflection notes</p>
-        <h1 style="margin-top: 0.25rem;">Dive Deeper</h1>
-        <div id="details-content" style="margin-top: 1rem;"></div>
+
+    <main class="details-main">
+      <section class="etched-panel details-summary-panel">
+        <p class="panel-kicker">Your Reading · Full Breakdown</p>
+        <h1 class="details-title">Dive Deeper</h1>
+        <div id="reading-meta"></div>
       </section>
+
+      <section id="cards-detail-grid" class="details-card-grid" aria-label="Detailed card meanings"></section>
     </main>
+
+    <footer class="site-footer">
+      <span>Made for moments of reflection.</span>
+      <span>Your inputs stay in this browser; readings are not saved.</span>
+    </footer>
+
     <script type="module">
+      const SUIT_ELEMENT = {
+        Wands: "Fire — creative drive, courage, and momentum",
+        Cups: "Water — emotion, relationship, and intuition",
+        Swords: "Air — thought, language, and discernment",
+        Pentacles: "Earth — craft, embodiment, and material reality",
+      };
+
+      const escapeHtml = (str = "") =>
+        String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+
       const raw = sessionStorage.getItem("alchemists_eye_last_reading");
-      const target = document.getElementById("details-content");
+      const metaEl = document.getElementById("reading-meta");
+      const gridEl = document.getElementById("cards-detail-grid");
+
       if (!raw) {
-        target.innerHTML = '<p>No active reading found. <a href="./index.html">Draw three cards first.</a></p>';
+        metaEl.innerHTML =
+          '<p class="empty-state">No active reading found. <a class="accent-link" href="./index.html">Draw three cards first.</a></p>';
       } else {
         const data = JSON.parse(raw);
-        target.innerHTML = `
-          <p><strong>Date:</strong> ${data.readingDate}</p>
-          <p><strong>Question:</strong> ${data.question}</p>
-          ${data.intention ? `<p><strong>Intention:</strong> ${data.intention}</p>` : ""}
-          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:1rem 0;" />
-          ${data.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+        metaEl.innerHTML = `
+          <p class="meta-line"><strong>Date:</strong> ${escapeHtml(data.readingDate)}</p>
+          <p class="meta-line"><strong>Question:</strong> ${escapeHtml(data.question)}</p>
+          ${data.intention ? `<p class="meta-line"><strong>Intention:</strong> ${escapeHtml(data.intention)}</p>` : ""}
+          <div class="combined-recap">
+            <h2 class="recap-heading">Alchemist's Insight Summary</h2>
+            ${data.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+          </div>
         `;
+
+        gridEl.innerHTML = "";
+        data.cards.forEach((card) => {
+          const orientation = card.reversed ? "Reversed" : "Upright";
+          const detailText = card.reversed ? card.reversedDetail : card.uprightDetail;
+          const shortTheme = card.reversed ? card.reversed : card.upright;
+          const elementText = card.suit ? SUIT_ELEMENT[card.suit] : "Major Arcana — overarching life lesson";
+
+          const article = document.createElement("article");
+          article.className = "etched-panel detail-card";
+
+          const imgWrap = document.createElement("div");
+          imgWrap.className = "detail-image-wrap";
+
+          const img = document.createElement("img");
+          img.className = `detail-card-image${card.reversed ? " is-reversed" : ""}`;
+          img.src = `./The-Alchemist-s-Eye/cards/${encodeURIComponent(card.name)}.png`;
+          img.alt = `${card.name}, ${orientation.toLowerCase()}`;
+          img.addEventListener("error", () => {
+            const fallback = document.createElement("div");
+            fallback.className = `card-fallback detail-fallback${card.reversed ? " is-reversed" : ""}`;
+            fallback.innerHTML = `<span>${escapeHtml(card.arcana)}</span><strong>${escapeHtml(card.name)}</strong><em>${orientation}</em>`;
+            img.replaceWith(fallback);
+          });
+          imgWrap.appendChild(img);
+
+          const body = document.createElement("div");
+          body.className = "detail-card-body";
+          body.innerHTML = `
+            <p class="position-label">${escapeHtml(card.position?.num || "")} · ${escapeHtml(card.position?.label || "")}</p>
+            <p class="position-caption">${escapeHtml(card.position?.caption || "")}</p>
+            <h2 class="detail-card-name">${escapeHtml(card.name)} <span class="orientation-pill">${orientation}</span></h2>
+            <p class="detail-meta"><strong>Arcana / Element:</strong> ${escapeHtml(elementText)}</p>
+            <p class="detail-meta"><strong>Key Themes:</strong> ${(card.keywords || []).map(escapeHtml).join(", ")}</p>
+            <p class="detail-copy"><strong>Core Meaning:</strong> ${escapeHtml(shortTheme)}</p>
+            <p class="detail-copy">${escapeHtml(detailText || "")}</p>
+            <blockquote class="reflection-box">
+              <strong>Reflection Prompt:</strong> ${escapeHtml(card.reflectionPrompt || "")}
+            </blockquote>
+          `;
+
+          article.appendChild(imgWrap);
+          article.appendChild(body);
+          gridEl.appendChild(article);
+        });
       }
     </script>
   </body>
