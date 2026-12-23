@@ -1,9 +1,11 @@
+const CARD_BASE = "./The-Alchemist-s-Eye/cards/";
+const STORAGE_KEY = "alchemists_eye_last_reading";
+
 const DECK = [
   {
     name: "The Fool",
     arcana: "Major Arcana",
     suit: null,
-    keywords: ["new beginnings", "leap of faith", "openness"],
     upright: "a fresh leap, curiosity, and trusting unmapped terrain",
     reversed: "hesitation, scattered energy, or skipping needed groundwork",
     uprightDetail: "The Fool invites you to begin before you have every guarantee. It favors curiosity, light packing, and learning through direct experience rather than endless rehearsal.",
@@ -14,7 +16,6 @@ const DECK = [
     name: "The Magician",
     arcana: "Major Arcana",
     suit: null,
-    keywords: ["agency", "craft", "focus"],
     upright: "focused agency, resourcefulness, and turning intent into craft",
     reversed: "untapped potential, self-doubt, or over-engineering",
     uprightDetail: "The Magician reminds you that the tools are already on the table. Results come from channeling scattered energy into one deliberate project.",
@@ -25,7 +26,6 @@ const DECK = [
     name: "The High Priestess",
     arcana: "Major Arcana",
     suit: null,
-    keywords: ["intuition", "stillness", "subtext"],
     upright: "quiet intuition, patience, and noticing what is unspoken",
     reversed: "ignoring inner signals or crowding out stillness",
     uprightDetail: "The High Priestess asks you to listen beneath the obvious narrative. Not every answer arrives through pushing; some surface when you create quiet space.",
@@ -36,8 +36,7 @@ const DECK = [
     name: "Temperance",
     arcana: "Major Arcana",
     suit: null,
-    keywords: ["balance", "alchemy", "moderation"],
-    upright: "finding the middle ground, steady healing, and calm adaptability",
+    upright: "finding the middle ground, steady healing, combining different ideas or skills, calm adaptability",
     reversed: "impatience, extremes, or forcing a pace that isn't ready",
     uprightDetail: "Temperance is the card of patient blending—combining opposing needs, pacing your energy, and letting steady adjustments compound over time.",
     reversedDetail: "Reversed, things may be swinging between all-or-nothing extremes. Look for the sustainable middle pace you can actually keep next week.",
@@ -47,7 +46,6 @@ const DECK = [
     name: "The Tower",
     arcana: "Major Arcana",
     suit: null,
-    keywords: ["upheaval", "truth", "reset"],
     upright: "sudden clarity, clearing false structures, and honest reset",
     reversed: "resisting a necessary shift or bracing for impact",
     uprightDetail: "The Tower strips away fragile assumptions so you can rebuild on solid ground. Though abrupt, its core gift is honesty.",
@@ -58,7 +56,6 @@ const DECK = [
     name: "The Star",
     arcana: "Major Arcana",
     suit: null,
-    keywords: ["hope", "recovery", "direction"],
     upright: "renewed hope, quiet guidance, and long-horizon perspective",
     reversed: "dimmed confidence or comparing your timeline to others",
     uprightDetail: "After strain, The Star offers calm orientation. It doesn't promise instant completion—it promises a steady light to steer by.",
@@ -69,9 +66,8 @@ const DECK = [
     name: "Ten of Wands",
     arcana: "Minor Arcana",
     suit: "Wands",
-    keywords: ["burden", "responsibility", "delegation"],
     upright: "carrying heavy obligations and nearing the end of a long push",
-    reversed: "putting down responsibilities that aren't yours and asking for support",
+    reversed: "finally putting down responsibilities that aren't yours, feeling weighed down by pressure, learning to ask for support",
     uprightDetail: "The Ten of Wands reflects real effort, but warns that carrying everything solo eventually blocks your view of the path ahead.",
     reversedDetail: "Reversed, this is permission to drop, delegate, or renegotiate weight that doesn't belong on your shoulders alone.",
     reflectionPrompt: "Which obligation on your plate could be dropped, simplified, or shared?"
@@ -80,7 +76,6 @@ const DECK = [
     name: "Queen of Cups",
     arcana: "Minor Arcana",
     suit: "Cups",
-    keywords: ["empathy", "boundaries", "emotional depth"],
     upright: "emotional attunement, boundaries with warmth, and deep listening",
     reversed: "absorbing others' moods or neglecting your own vessel",
     uprightDetail: "The Queen of Cups holds space with calm depth—compassionate without losing her own center.",
@@ -91,7 +86,6 @@ const DECK = [
     name: "Ace of Swords",
     arcana: "Minor Arcana",
     suit: "Swords",
-    keywords: ["clarity", "truth", "breakthrough"],
     upright: "decisive truth, cutting through noise, and a clear naming of facts",
     reversed: "mental fog, harsh self-talk, or arguing the wrong point",
     uprightDetail: "The Ace of Swords marks a moment where fog lifts and you can state the situation plainly, even if the truth feels sharp.",
@@ -102,8 +96,7 @@ const DECK = [
     name: "Five of Swords",
     arcana: "Minor Arcana",
     suit: "Swords",
-    keywords: ["conflict", "discernment", "boundaries"],
-    upright: "friction, ego tests, and choosing discernment over winning",
+    upright: "conflict, scarcity or testing in matters of intellect, conflict and discernment",
     reversed: "repairing fallout, stepping back from a feud, or releasing pride",
     uprightDetail: "The Five of Swords asks whether winning a particular argument is worth the cost to your peace or relationships.",
     reversedDetail: "Reversed, there is an opening to de-escalate, apologize where warranted, or walk away from a drain on your energy.",
@@ -113,7 +106,6 @@ const DECK = [
     name: "Four of Pentacles",
     arcana: "Minor Arcana",
     suit: "Pentacles",
-    keywords: ["security", "reserves", "control"],
     upright: "protecting reserves, stability, and guarding what matters",
     reversed: "loosening a grip, sharing, or rethinking security",
     uprightDetail: "The Four of Pentacles values healthy conservation—knowing what you have and protecting your foundation.",
@@ -124,7 +116,6 @@ const DECK = [
     name: "Eight of Pentacles",
     arcana: "Minor Arcana",
     suit: "Pentacles",
-    keywords: ["practice", "mastery", "consistency"],
     upright: "deliberate practice, skill-building, and quiet consistency",
     reversed: "burnout from repetition or chasing polish over purpose",
     uprightDetail: "The Eight of Pentacles honors steady craft. Showing up repeatedly builds competence faster than bursts of perfectionism.",
@@ -140,13 +131,19 @@ const POSITIONS = [
 ];
 
 const SUIT_ELEMENT = {
-  Wands: "fire (creative drive, courage, and momentum)",
+  Wands: "fire (creative energy, courage, and momentum)",
   Cups: "water (emotion, relationship, and intuition)",
   Swords: "air (thought, language, and discernment)",
   Pentacles: "earth (craft, embodiment, and material reality)",
 };
 
-const STORAGE_KEY = "alchemists_eye_last_reading";
+function escapeHtml(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 function randomDraw(count) {
   const pool = [...DECK];
@@ -160,49 +157,31 @@ function randomDraw(count) {
   return drawn;
 }
 
-function formatBirthdayTouch(birthdayStr) {
-  if (!birthdayStr) return "";
-  const [year, month, day] = birthdayStr.split("-").map(Number);
-  if (!month || !day) return "";
-  const date = new Date(Date.UTC(year || 2000, month - 1, day));
-  const label = date.toLocaleDateString(undefined, {
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-  return `Born on ${label}, `;
-}
-
-function buildCombinedSummary({ question, intention, birthday, cards }) {
+function buildCombinedInsight({ question, intention, cards }) {
   const [past, present, future] = cards;
-  const cleanQuestion = question.trim();
-  const birthPrefix = formatBirthdayTouch(birthday);
-
   const label = (c) => `${c.name}${c.reversed ? " (reversed)" : ""}`;
-  const theme = (c) => (c.reversed ? c.reversed : c.upright);
+  const meaning = (c) => (c.reversed ? c.reversed : c.upright);
 
-  const arcLine = `${birthPrefix}for “${cleanQuestion},” these three cards tell one continuous story: ${label(past)} sets the backdrop (${theme(past)}), ${label(present)} defines the immediate work (${theme(present)}), and ${label(future)} shows where that momentum can lead (${theme(future)}).`;
+  const p1 = `For your question, “${question.trim()},” these three cards form one connected arc: ${label(past)} sets the starting point (${meaning(past)}), ${label(present)} shows what asks for your attention now (${meaning(present)}), and ${label(future)} points toward a direction to consider (${meaning(future)}).`;
 
   const majorCount = cards.filter((c) => c.arcana === "Major Arcana").length;
   const reversedCount = cards.filter((c) => c.reversed).length;
   const suits = [...new Set(cards.map((c) => c.suit).filter(Boolean))];
 
-  let synthesis = "";
+  let synthesis = "Taken together, the spread invites you to carry forward what the past has taught you, make one deliberate choice in the present, and leave the future open to your own influence.";
   if (majorCount >= 2) {
-    synthesis = `Together, the presence of multiple Major Arcana cards signals a meaningful turning point rather than a routine bump in the road.`;
+    synthesis = "Taken together, multiple Major Arcana cards mark a broader life lesson or turning point rather than only a passing detail.";
   } else if (reversedCount >= 2) {
-    synthesis = `Taken together, the heavy reversed energy suggests internal recalibration before outward expansion—pause, simplify, and adjust what is already in motion.`;
+    synthesis = "Taken together, the reversed cards invite an inward pause—rebalancing what is already in motion before forcing a new step.";
   } else if (suits.length === 1) {
-    synthesis = `With the minor cards concentrated in ${suits[0]}, the spread points straight toward ${SUIT_ELEMENT[suits[0]]}.`;
-  } else {
-    synthesis = `Taken together, the arc moves from recognizing what shaped the moment, to choosing deliberately right now, to leaving the future open to your own action.`;
+    synthesis = `Taken together, the focus on ${suits[0]} places this reading squarely in the realm of ${SUIT_ELEMENT[suits[0]]}.`;
   }
 
-  const intentionLine = intention.trim()
-    ? ` Let your intention—“${intention.trim()}”—tie all three cards together as you decide your next step.`
-    : ` Use the link below to dive deeper into each card’s full symbolism and reflection prompt.`;
+  const p2 = intention.trim()
+    ? `${synthesis} Keep your intention—“${intention.trim()}”—in view as you choose your next step.`
+    : `${synthesis} Select Dive Deeper below for each card’s full breakdown directly beneath its image.`;
 
-  return [arcLine, synthesis + intentionLine];
+  return [p1, p2];
 }
 
 function renderSpread(cards) {
@@ -212,43 +191,33 @@ function renderSpread(cards) {
   cards.forEach((card, i) => {
     const pos = POSITIONS[i];
     const orientationText = card.reversed ? "Reversed" : "Upright";
+
     const article = document.createElement("article");
     article.className = "spread-slot";
 
     const img = document.createElement("img");
     img.className = `reading-card-image${card.reversed ? " is-reversed" : ""}`;
-    img.src = `./The-Alchemist-s-Eye/cards/${encodeURIComponent(card.name)}.png`;
+    img.src = `${CARD_BASE}${encodeURIComponent(card.name)}.png`;
     img.alt = `${card.name}, ${orientationText.toLowerCase()}`;
-    img.addEventListener("error", () => {
-      const fallback = document.createElement("div");
-      fallback.className = `card-fallback${card.reversed ? " is-reversed" : ""}`;
-      fallback.innerHTML = `<span>${card.arcana}</span><strong>${card.name}</strong><em>${orientationText}</em>`;
-      img.replaceWith(fallback);
-    });
+    article.appendChild(img);
 
-    article.innerHTML = `
+    const text = document.createElement("div");
+    text.innerHTML = `
       <p class="orientation-label${card.reversed ? " is-reversed" : ""}">${orientationText}</p>
       <p class="position-label">${pos.num} · ${pos.label}</p>
       <p class="position-caption">${pos.caption}</p>
-      <h3 class="reading-card-name">${card.name}${card.reversed ? " · Reversed" : ""}</h3>
+      <h3 class="reading-card-name">${escapeHtml(card.name)}${card.reversed ? " · Reversed" : ""}</h3>
     `;
-    article.prepend(img);
+    article.appendChild(text);
+
     grid.appendChild(article);
   });
 }
 
 function renderInsight(paragraphs) {
   const container = document.getElementById("interpretation-text");
-  container.innerHTML = paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("");
+  container.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
   document.getElementById("reading-actions").hidden = false;
-}
-
-function escapeHtml(str) {
-  return str
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
 
 function init() {
@@ -269,7 +238,7 @@ function init() {
     const intention = document.getElementById("intention").value;
 
     const cards = randomDraw(3);
-    const paragraphs = buildCombinedSummary({ question, intention, birthday, cards });
+    const paragraphs = buildCombinedInsight({ question, intention, cards });
     const readingDate = new Date().toLocaleDateString(undefined, {
       month: "short",
       day: "numeric",
@@ -279,7 +248,7 @@ function init() {
     dateEl.textContent = readingDate;
     renderSpread(cards);
     renderInsight(paragraphs);
-    reminderEl.textContent = "Drawn fresh for this question.";
+    reminderEl.textContent = "Drawn fresh for this reading.";
 
     try {
       sessionStorage.setItem(
@@ -288,13 +257,13 @@ function init() {
           birthday,
           question,
           intention,
-          cards: cards.map((card, idx) => ({ ...card, position: POSITIONS[idx] })),
-          paragraphs,
           readingDate,
+          paragraphs,
+          cards: cards.map((c, idx) => ({ ...c, position: POSITIONS[idx] })),
         })
       );
     } catch {
-      // Ignore storage restrictions
+      // Ignore storage errors
     }
   });
 }
