@@ -1,0 +1,14 @@
+/* Seven-card version of the original simple overlapping shuffle. */
+.shuffle-seven[hidden]{display:none!important}
+.shuffle-seven{position:relative;margin:20px auto 30px;min-height:290px;text-align:center;overflow:hidden;padding:18px 10px}
+.shuffle-seven-tray{position:relative;height:235px;width:min(100%,480px);margin:0 auto;perspective:900px}
+.shuffle-seven-card{position:absolute;top:10px;left:50%;width:140px;height:210px;margin-left:-70px;object-fit:cover;border:2px solid #61cdd1;border-radius:8px;background:#071519;box-shadow:0 8px 16px #000a;transform-origin:center 80%;animation:sevenShuffle 1.25s ease-in-out infinite;animation-delay:calc(var(--i) * -170ms);will-change:transform}
+.shuffle-seven p{font-family:Cinzel,Georgia,serif;color:#8ce9e3;letter-spacing:.08em}
+@keyframes sevenShuffle{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  25%{transform:translate3d(var(--spread),-12px,0) rotate(var(--angle))}
+  55%{transform:translate3d(var(--reverse-spread),6px,0) rotate(var(--reverse-angle))}
+  80%{transform:translate3d(var(--small-spread),-3px,0) rotate(0deg)}
+}
+@media(max-width:560px){.shuffle-seven-tray{height:205px}.shuffle-seven-card{width:112px;height:168px;margin-left:-56px}.shuffle-seven{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.shuffle-seven-card{animation:none!important;transform:translateX(var(--reduced-spread)) rotate(var(--reduced-angle))}}
