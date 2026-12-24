@@ -1,0 +1,16 @@
+/* Entire-page scrolling frame sourced from the user's Gothic border image. */
+html,body{overflow-x:hidden}
+body{background-attachment:scroll}
+main{position:relative;box-sizing:border-box;width:min(100%,1280px);max-width:1280px;min-height:100vh;margin:0 auto;padding:clamp(94px,10vw,135px) clamp(50px,9vw,125px) clamp(94px,10vw,135px);border:clamp(42px,6vw,90px) solid transparent;border-image-source:url('images/site-border.png');border-image-slice:105 105 105 105;border-image-width:1;border-image-repeat:stretch;border-image-outset:0;background:transparent}
+/* Retire panel and drawn-card borders; retain subtle transparent panels for text readability. */
+.ornate,.title,.controls,.insights,.card,.panel{border:0!important;border-image:none!important;border-radius:10px!important;box-shadow:none!important;background:rgba(2,14,18,.76)!important}
+.ornate::before,.ornate::after,.alchemy-corner{display:none!important}
+.cards .card{padding:14px 10px!important;background:rgba(2,14,18,.5)!important}
+.cards .card .frame,.cards .card .front,.cards .card .back,.cards .card .empty{border:0!important;box-shadow:none!important}
+/* Position labels reveal with their own card, not before the flip. */
+#cards .card h2{opacity:0;transform:translateY(5px);transition:opacity .5s ease,transform .5s ease}
+#cards .card.label-revealed h2{opacity:1;transform:none}
+#details .card h2{opacity:1}
+@media(max-width:800px){main{width:100%;padding:90px 24px 95px;border-width:40px}.title{padding:12px 6px!important}.controls,.insights{padding:16px 8px!important}.cards{grid-template-columns:1fr}.card{width:100%;min-width:0}}
+@media(max-width:420px){main{padding:70px 10px 75px;border-width:25px}.controls,.insights{padding:12px 5px!important}.cards .card{padding:10px 3px!important}h1{font-size:clamp(1.5rem,8vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){#cards .card h2{transition:none}}
