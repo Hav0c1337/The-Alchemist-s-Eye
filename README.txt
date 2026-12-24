@@ -1,5 +1,1 @@
-The Alchemist's Eye - border-free website update
-
-Copy index.html, dive-deeper.html, style.css, app.js, details.js and included images to the repository root, replacing corresponding files. Keep existing images/cards/ and CSV data unchanged.
-
-The outer ornamental border and frame overlay have been removed on both pages. Gothic laboratory background, seven-card shuffle and card reveal remain.
+English site update: no card placeholders before drawing. After the seven-card shuffle, three cards enter one at a time, each initially showing its back, then flipping and revealing its name. Copy these files to the appropriate site root. Preserve data/cards.csv and images/ assets.
