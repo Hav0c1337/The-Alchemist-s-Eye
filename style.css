@@ -4,3 +4,8 @@
 @media(max-width:800px){body{background-attachment:scroll}main{padding:70px 20px;border-width:40px}.controls{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cards article{max-width:470px;width:100%;margin:auto}.insights{padding:18px}}
 @media(max-width:440px){main{padding:55px 8px;border-width:24px}.controls,.insights{padding:14px 8px}.shuffle-tray{height:195px}.shuffle-card{width:110px;height:165px;margin-left:-55px}header p{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.flip,.card-label,.card-name{transition:none}.shuffle-card{animation:none!important;transform:translateX(var(--small-spread))}}
+/* Complete, unsliced lengthwise frame: every corner and edge remains visible. */
+main{position:relative;isolation:isolate;border:0!important;border-image:none!important;padding:clamp(75px,10vw,140px) clamp(50px,9vw,125px) clamp(75px,10vw,140px)}
+main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url('images/site-border.png');background-position:center center;background-repeat:no-repeat;background-size:100% 100%}
+@media(max-width:800px){main{padding:95px 55px}}
+@media(max-width:440px){main{padding:70px 35px}.controls,.insights{padding:14px 7px}}

@@ -15,3 +15,6 @@ Do not include older patch scripts shuffle-seven.js, site-frame.js, ornaments.js
 - Mobile layout stacks cards and reduces the outer frame width.
 
 The frame image has been processed to remove its checkerboard center. The outer decorative frame is retained.
+
+LATEST BORDER UPDATE:
+The border is now displayed as one complete image using a scrolling page-sized overlay, rather than CSS border-image slicing. No section of the frame is cut or cropped. Its vertical dimension stretches with the page length so both top and bottom ornaments remain visible. The original uploaded image has a nontransparent checkerboard; the included site-border.png uses transparency processing to reveal the existing background.
