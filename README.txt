@@ -1,13 +1,17 @@
-THE ALCHEMIST'S EYE | SCROLLING SITE FRAME PATCH
+THE ALCHEMIST'S EYE | INTEGRATED REPLACEMENT
 
-1. Upload images/site-border.png to the existing repository's images folder.
-2. Upload site-frame.css and site-frame.js to the repository root.
-3. In BOTH index.html and dive-deeper.html, add immediately after the existing style.css link:
-   <link rel="stylesheet" href="site-frame.css">
-4. In index.html, add after the existing app.js and shuffle-seven.js scripts:
-   <script src="site-frame.js"></script>
-5. Commit and hard-refresh the site.
+Copy ALL files from this ZIP into the root of your GitHub repository, replacing the existing index.html, dive-deeper.html, app.js, details.js, and style.css.
+Place images/site-border.png in the images folder (included).
+Your existing images/background.png and images/cards/ artwork must remain in the repository.
+Your existing data/cards.csv must remain in data/cards.csv. No upload fields are used.
+Do not include older patch scripts shuffle-seven.js, site-frame.js, ornaments.js, or their CSS links in these new pages; the updated behavior is built in.
 
-The frame scrolls with the page, not the viewport. It uses the supplied border design, with the checkerboard center removed. The existing laboratory background is unchanged. Section borders and borders around drawn cards are removed. The Past, Present and Future headings appear when their respective cards flip. Mobile frame widths and content padding are responsive.
+- The supplied Gothic border scrolls with each entire page.
+- The original laboratory background remains unchanged.
+- Seven card backs shuffle, but only three unique cards are drawn.
+- The position label appears, then the card flips, then the card name appears.
+- Reversed cards are rotated 180 degrees.
+- The main page has no decorative card-panel borders.
+- Mobile layout stacks cards and reduces the outer frame width.
 
-The site-frame.js patch expects the existing .frame.reveal or .flip-scene.revealed class added by the current card-flip animation.
+The frame image has been processed to remove its checkerboard center. The outer decorative frame is retained.
