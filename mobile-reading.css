@@ -1,0 +1,1 @@
+.card-keywords{opacity:0;transition:opacity .5s ease;color:#8ceee9;text-align:center;line-height:1.6;margin:.4rem 0 1rem}.card-keywords.visible{opacity:1}@media(max-width:800px){.reading-card{scroll-margin-top:16vh}.cards[hidden],.insights[hidden]{display:none!important}}@media(prefers-reduced-motion:reduce){.card-keywords{transition:none}}
